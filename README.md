@@ -172,11 +172,11 @@ Some physical-device and live-service checks remain subject to manual verificati
 
 ## Author
 
-**Your Name**
+**Guna sekhar boorlu**
 
 B.Tech – Computer Science and Engineering (AI & ML)
 
-GitHub: YOUR_GITHUB_PROFILE_URL
+GitHub: https://github.com/gunasekharboorlu
 
 ## License
 
