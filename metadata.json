@@ -1,0 +1,6 @@
+{
+  "name": "CONTINUUM — Student Application Portal",
+  "description": "University student admission portal with automatic local-first persistence, offline reliability, and cross-device application state synchronization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

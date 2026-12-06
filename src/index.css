@@ -1,0 +1,324 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian-950: #0A0A0B;
+  --color-obsidian-900: #111113;
+  --color-obsidian-800: #1B1B1E;
+  --color-obsidian-700: #27272B;
+  --color-silver-300: #C8C8C4;
+  --color-silver-200: #DEDEDB;
+  --color-silver-100: #ECECE9;
+  --color-ivory-100: #F2F1ED;
+  --color-ivory-50: #FAF9F6;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #111113;
+    background-color: #f2f1ed;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  /* Soft ivory cotton-paper canvas with subtle fine grain */
+  .surface-canvas {
+    background-color: #f2f1ed;
+    background-image:
+      radial-gradient(rgba(0, 0, 0, 0.025) 0.75px, transparent 0.75px),
+      linear-gradient(180deg, #f5f4f0 0%, #eeede8 100%);
+    background-size: 16px 16px, 100% 100%;
+  }
+
+  /* Matte anodized black metal chassis */
+  .surface-matte-black {
+    background-color: #121214;
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.012) 0px,
+        rgba(255, 255, 255, 0.012) 1px,
+        transparent 1px,
+        transparent 3px
+      ),
+      linear-gradient(180deg, #1b1b1e 0%, #111113 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* Matte black elevated plaque (used for folders, hero accent frames, icon housings) */
+  .surface-folder {
+    background-color: #161618;
+    background-image: linear-gradient(180deg, #222226 0%, #141416 100%);
+    border: 1px solid #09090a;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 2px 6px -1px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Layered physical paper card with embossed rim and ambient shadow */
+  .surface-paper {
+    background-color: #ffffff;
+    background-image: linear-gradient(180deg, #ffffff 0%, #faf9f6 100%);
+    border: 1px solid #d4d3ce;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 1px 2px rgba(0, 0, 0, 0.06),
+      0 10px 24px -14px rgba(0, 0, 0, 0.16);
+  }
+
+  /* Crisp white single-sheet document preview */
+  .surface-sheet {
+    background-color: #ffffff;
+    background-image: linear-gradient(180deg, #ffffff 0%, #fcfcfa 100%);
+    border: 1px solid #d7d6d1;
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 1px 2px rgba(0, 0, 0, 0.08),
+      0 6px 14px -8px rgba(0, 0, 0, 0.16);
+  }
+
+  /* Brushed silver metallic band / panel */
+  .surface-silver {
+    background-color: #e4e4e1;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.18) 0px,
+        rgba(255, 255, 255, 0.18) 1px,
+        transparent 1px,
+        transparent 3px
+      ),
+      linear-gradient(180deg, #efefed 0%, #e1e1dd 52%, #d7d7d3 100%);
+    border: 1px solid #c4c4bf;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.85),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+  }
+
+  /* Debossed ivory tray / recessed callout */
+  .surface-recessed {
+    background-color: #ecebe6;
+    background-image: linear-gradient(180deg, #e7e6e1 0%, #f1f0ec 100%);
+    border: 1px solid #d0cfc9;
+    box-shadow:
+      inset 0 1.5px 3px rgba(0, 0, 0, 0.08),
+      0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  /* Tactile recessed form input well */
+  .input-recessed {
+    background-color: #f8f7f4;
+    border: 1px solid #c2c1bc;
+    color: #111113;
+    box-shadow:
+      inset 0 1.5px 3px rgba(0, 0, 0, 0.08),
+      0 1px 0 rgba(255, 255, 255, 0.9);
+    transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .input-recessed:hover:not(:disabled) {
+    border-color: #8f8e89;
+    background-color: #fcfcfa;
+  }
+
+  .input-recessed:focus {
+    background-color: #ffffff;
+    border-color: #0b0b0c;
+    outline: none;
+    box-shadow:
+      inset 0 1px 2px rgba(0, 0, 0, 0.05),
+      0 0 0 2px #0b0b0c;
+  }
+
+  .input-recessed:disabled {
+    background-color: #ecebe7;
+    color: #6f6f73;
+    border-color: #d4d3ce;
+    cursor: not-allowed;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Raised Matte Black Primary Button */
+  .btn-black {
+    background-color: #141416;
+    background-image: linear-gradient(180deg, #2a2a2e 0%, #141416 55%, #0c0c0e 100%);
+    color: #ffffff;
+    border: 1px solid #080809;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 1px 2px rgba(0, 0, 0, 0.32),
+      0 4px 10px -4px rgba(0, 0, 0, 0.35);
+    transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 120ms ease;
+  }
+
+  .btn-black:hover:not(:disabled) {
+    background-image: linear-gradient(180deg, #35353a 0%, #1c1c1f 55%, #111113 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      0 2px 4px rgba(0, 0, 0, 0.34),
+      0 6px 14px -5px rgba(0, 0, 0, 0.38);
+  }
+
+  .btn-black:active:not(:disabled) {
+    transform: translateY(1px);
+    background-image: linear-gradient(180deg, #0d0d0f 0%, #1a1a1d 100%);
+    box-shadow:
+      inset 0 2px 4px rgba(0, 0, 0, 0.65),
+      0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .btn-black:focus-visible {
+    outline: 2px solid #0b0b0c;
+    outline-offset: 2px;
+  }
+
+  .btn-black:disabled {
+    background-image: linear-gradient(180deg, #c9c9c5 0%, #bcbcb8 100%);
+    border-color: #b0b0ab;
+    color: #5c5c60;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  /* Raised Crisp White Porcelain Button */
+  .btn-white {
+    background-color: #ffffff;
+    background-image: linear-gradient(180deg, #ffffff 0%, #f3f2ee 100%);
+    color: #111113;
+    border: 1px solid #c4c3be;
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 1px 2px rgba(0, 0, 0, 0.09),
+      0 3px 6px -3px rgba(0, 0, 0, 0.12);
+    transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 120ms ease;
+  }
+
+  .btn-white:hover:not(:disabled) {
+    background-image: linear-gradient(180deg, #ffffff 0%, #eae9e4 100%);
+    border-color: #9c9b96;
+  }
+
+  .btn-white:active:not(:disabled) {
+    transform: translateY(1px);
+    background-image: linear-gradient(180deg, #e7e6e1 0%, #f2f1ed 100%);
+    box-shadow: inset 0 1.5px 3px rgba(0, 0, 0, 0.14);
+  }
+
+  .btn-white:focus-visible {
+    outline: 2px solid #0b0b0c;
+    outline-offset: 2px;
+  }
+
+  .btn-white:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  /* Brushed Silver Metallic Secondary Button */
+  .btn-silver {
+    background-color: #dfdfdc;
+    background-image: linear-gradient(180deg, #f2f2ef 0%, #dfdfdc 55%, #d0d0cc 100%);
+    color: #141416;
+    border: 1px solid #b5b5b0;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.85),
+      0 1px 2px rgba(0, 0, 0, 0.12);
+    transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 120ms ease;
+  }
+
+  .btn-silver:hover:not(:disabled) {
+    background-image: linear-gradient(180deg, #f7f7f5 0%, #e7e7e4 55%, #d9d9d5 100%);
+    border-color: #8f8f8a;
+  }
+
+  .btn-silver:active:not(:disabled) {
+    transform: translateY(1px);
+    background-image: linear-gradient(180deg, #cfcfcb 0%, #e2e2de 100%);
+    box-shadow: inset 0 1.5px 3px rgba(0, 0, 0, 0.18);
+  }
+
+  .btn-silver:focus-visible {
+    outline: 2px solid #0b0b0c;
+    outline-offset: 2px;
+  }
+
+  .btn-silver:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  /* Physical monochrome recessed progress channel */
+  .track-recessed {
+    background-color: #e4e3de;
+    background-image: linear-gradient(180deg, #dad9d4 0%, #ecebe7 100%);
+    border: 1px solid #c5c4bf;
+    box-shadow:
+      inset 0 1.5px 2.5px rgba(0, 0, 0, 0.16),
+      0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .track-fill-black {
+    background-color: #121214;
+    background-image: linear-gradient(180deg, #2d2d31 0%, #101012 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  /* Physical sidebar tab (active embossed metal-paper key on matte black) */
+  .nav-tab-active {
+    background-color: #faf9f6;
+    background-image: linear-gradient(180deg, #ffffff 0%, #eae9e4 100%);
+    color: #0d0d0f;
+    border: 1px solid #ffffff;
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 2px 6px rgba(0, 0, 0, 0.35);
+  }
+
+  .nav-tab-idle {
+    color: #c8c8cc;
+    border: 1px solid transparent;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+
+  .nav-tab-idle:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-black,
+  .btn-white,
+  .btn-silver,
+  .input-recessed {
+    transition: none;
+  }
+  .btn-black:active,
+  .btn-white:active,
+  .btn-silver:active {
+    transform: none;
+  }
+}
